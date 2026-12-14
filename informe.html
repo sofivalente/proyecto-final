@@ -943,6 +943,85 @@ estos años, aunque tuvo una pequeña disminución en 2025.</p>
 la relación entre las dos variables es positiva, pero baja. Por lo
 tanto, no podemos afirmar que los cambios en el tipo de cambio expliquen
 por sí solos la evolución del turismo.</p>
+<div id="cambios-de-un-año-a-otro" class="section level2">
+<h2>Cambios de un año a otro</h2>
+<p>También calculé cuánto aumentó o disminuyó la cantidad de turistas y
+el tipo de cambio en comparación con el año anterior.</p>
+<pre class="r"><code>variaciones &lt;- readr::read_csv(
+  &quot;data/processed/variaciones_anuales.csv&quot;,
+  show_col_types = FALSE
+)
+
+tabla_variaciones &lt;- variaciones |&gt;
+  dplyr::select(anio, variacion_turistas, variacion_tipo_cambio)
+
+knitr::kable(
+  tabla_variaciones,
+  digits = 2,
+  col.names = c(
+    &quot;Año&quot;,
+    &quot;Variación de turistas (%)&quot;,
+    &quot;Variación del tipo de cambio (%)&quot;
+  )
+)</code></pre>
+<table>
+<thead>
+<tr>
+<th align="right">Año</th>
+<th align="right">Variación de turistas (%)</th>
+<th align="right">Variación del tipo de cambio (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">2018</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr>
+<td align="right">2019</td>
+<td align="right">2.94</td>
+<td align="right">8.87</td>
+</tr>
+<tr>
+<td align="right">2020</td>
+<td align="right">-79.27</td>
+<td align="right">8.50</td>
+</tr>
+<tr>
+<td align="right">2021</td>
+<td align="right">-62.37</td>
+<td align="right">0.05</td>
+</tr>
+<tr>
+<td align="right">2022</td>
+<td align="right">510.96</td>
+<td align="right">3.08</td>
+</tr>
+<tr>
+<td align="right">2023</td>
+<td align="right">49.11</td>
+<td align="right">4.38</td>
+</tr>
+<tr>
+<td align="right">2024</td>
+<td align="right">22.83</td>
+<td align="right">3.72</td>
+</tr>
+<tr>
+<td align="right">2025</td>
+<td align="right">91.24</td>
+<td align="right">-0.20</td>
+</tr>
+</tbody>
+</table>
+<p>Lo que más llama la atención es la caída del turismo durante 2020 y
+2021. En 2022 hubo un aumento muy grande en comparación con el año
+anterior, en parte porque la cantidad de turistas en 2021 había sido muy
+baja.</p>
+<p>En 2025, la llegada de turistas volvió a crecer bastante, mientras
+que el tipo de cambio tuvo una pequeña disminución.</p>
+</div>
 </div>
 <div id="limitaciones-del-trabajo" class="section level1">
 <h1>Limitaciones del trabajo</h1>

@@ -122,6 +122,34 @@ Por otro lado, el tipo de cambio aumentó durante la mayor parte de estos años,
 
 El cálculo de correlación dio aproximadamente 0,163. Esto indica que la relación entre las dos variables es positiva, pero baja. Por lo tanto, no podemos afirmar que los cambios en el tipo de cambio expliquen por sí solos la evolución del turismo.
 
+## Cambios de un año a otro
+
+También calculé cuánto aumentó o disminuyó la cantidad de turistas y el tipo de cambio en comparación con el año anterior.
+
+```{r}
+variaciones <- readr::read_csv(
+  "data/processed/variaciones_anuales.csv",
+  show_col_types = FALSE
+)
+
+tabla_variaciones <- variaciones |>
+  dplyr::select(anio, variacion_turistas, variacion_tipo_cambio)
+
+knitr::kable(
+  tabla_variaciones,
+  digits = 2,
+  col.names = c(
+    "Año",
+    "Variación de turistas (%)",
+    "Variación del tipo de cambio (%)"
+  )
+)
+```
+
+Lo que más llama la atención es la caída del turismo durante 2020 y 2021. En 2022 hubo un aumento muy grande en comparación con el año anterior, en parte porque la cantidad de turistas en 2021 había sido muy baja.
+
+En 2025, la llegada de turistas volvió a crecer bastante, mientras que el tipo de cambio tuvo una pequeña disminución.
+
 # Limitaciones del trabajo
 
 Una de las principales limitaciones fue que la información turística se obtuvo de publicaciones de diferentes años y fuentes oficiales. Por ejemplo, para 2023 el INE registra 864.066 turistas, mientras que una publicación de SENATUR menciona 846.066. Para este trabajo utilicé el dato publicado por el INE.
