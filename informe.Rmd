@@ -1,0 +1,159 @@
+---
+title: "Turismo receptivo en Paraguay (2018–2025)"
+author: "sofia valente"
+date: "2026-12-14"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+# Introducción
+
+En este trabajo analizo cómo fue cambiando la cantidad de ingresos registrados de turistas internacionales a Paraguay entre 2018 y 2025. También comparo estos datos con la evolución del tipo de cambio del guaraní frente al dólar.
+
+La idea es observar cómo se comportaron ambas variables durante estos años y ver si existe alguna relación entre ellas.
+
+# Fuentes de datos
+
+Para realizar el trabajo utilicé información de distintas fuentes oficiales.
+
+Para conocer la cantidad de turistas internacionales, utilicé un informe del Instituto Nacional de Estadística (INE) y SENATUR que contiene los datos de 2015 a 2022. Para completar los años siguientes, utilicé publicaciones del INE, la Dirección Nacional de Migraciones y SENATUR correspondientes a 2023, 2024 y 2025.
+
+Para el tipo de cambio utilicé el indicador del Banco Mundial PA.NUS.FCRF, que muestra el promedio anual de guaraníes por dólar estadounidense.
+
+Los datos de ambas variables se organizaron por año para poder compararlos.
+
+# Preparación de los datos
+
+Primero descargué el informe del INE y extraje la tabla que contiene la cantidad de turistas por año. Después organicé los datos en una tabla y seleccioné el período 2018–2025.
+
+También descargué los datos del tipo de cambio desde la API del Banco Mundial. Finalmente, uní ambas tablas utilizando el año como referencia.
+
+# Código utilizado
+
+A continuación se muestra el código que utilicé para descargar los datos, organizarlos y unir las dos fuentes.
+
+## Descarga y preparación de los datos
+
+```{r, echo=FALSE, results='asis'}
+cat("```r\n")
+cat(readLines("scripts/descarga_datos.R"), sep = "\n")
+cat("\n```\n")
+```
+
+## Análisis y gráficos
+
+```{r, echo=FALSE, results='asis'}
+cat("```r\n")
+cat(readLines("scripts/analisis.R"), sep = "\n")
+cat("\n```\n")
+```
+
+
+# Datos utilizados
+
+La tabla final contiene la cantidad de turistas internacionales y el tipo de cambio para cada año, desde 2018 hasta 2025.
+
+```{r}
+datos <- readr::read_csv(
+  "data/processed/turismo_tipo_cambio_2018_2025.csv",
+  show_col_types = FALSE
+)
+
+knitr::kable(datos)
+```
+
+# Resultados
+
+## Evolución de turistas internacionales
+
+El gráfico muestra cómo fue cambiando la cantidad de turistas que llegaron a Paraguay. Se observa una caída importante durante 2020 y 2021, seguida de una recuperación en los años siguientes.
+
+```{r}
+knitr::include_graphics("output/evolucion_turistas.png")
+```
+
+## Evolución del tipo de cambio
+
+El tipo de cambio aumentó durante la mayor parte del período, aunque tuvo una pequeña disminución en 2025.
+
+```{r}
+knitr::include_graphics("output/evolucion_tipo_cambio.png")
+```
+
+## Relación entre turismo y tipo de cambio
+
+En este gráfico comparamos ambas variables para observar cómo se comportaron durante los mismos años.
+
+```{r}
+knitr::include_graphics("output/relacion_turismo_tipo_cambio.png")
+```
+
+# Limpieza y preparación de los datos
+
+Para trabajar con la información, primero extraje la tabla del PDF utilizando el paquete `pdftools`.
+
+Después utilicé expresiones regulares para encontrar las filas que contenían los años y separar la cantidad de turistas. También eliminé los puntos utilizados como separadores de miles para que R pudiera reconocer las cantidades como números.
+
+Decidí conservar solamente la columna de turistas y dejar afuera la de excursionistas, porque el objetivo del trabajo es analizar a las personas que visitan Paraguay y se quedan al menos una noche.
+
+También revisé que las tablas no tuvieran valores faltantes ni años repetidos.
+
+## Fechas y organización
+
+En este caso no fue necesario convertir fechas, porque las dos fuentes presentan información anual y no contienen fechas completas. Por eso conservé el año como una variable numérica.
+
+Organicé los datos de manera que cada fila representara un año y cada columna una variable.
+
+## Unión de las fuentes
+
+Para combinar las dos tablas utilicé el año como referencia. Antes de unirlas comprobé que ambas tuvieran los mismos ocho años, desde 2018 hasta 2025.
+
+Utilicé `left_join()` para agregar el tipo de cambio a la tabla de turismo. Después de la unión volví a revisar la cantidad de filas y los valores faltantes. El resultado fue una tabla de ocho filas y tres columnas, sin valores faltantes.
+
+# Resultados principales
+
+Al observar los gráficos, se puede ver que la cantidad de turistas internacionales cayó mucho durante 2020 y 2021. A partir de 2022 comenzó a recuperarse y en 2025 alcanzó el valor más alto del período analizado.
+
+Por otro lado, el tipo de cambio aumentó durante la mayor parte de estos años, aunque tuvo una pequeña disminución en 2025.
+
+El cálculo de correlación dio aproximadamente 0,163. Esto indica que la relación entre las dos variables es positiva, pero baja. Por lo tanto, no podemos afirmar que los cambios en el tipo de cambio expliquen por sí solos la evolución del turismo.
+
+# Limitaciones del trabajo
+
+Una de las principales limitaciones fue que la información turística se obtuvo de publicaciones de diferentes años y fuentes oficiales. Por ejemplo, para 2023 el INE registra 864.066 turistas, mientras que una publicación de SENATUR menciona 846.066. Para este trabajo utilicé el dato publicado por el INE.
+
+Además, el análisis utiliza solamente ocho observaciones anuales. Por eso, los resultados permiten observar tendencias generales, pero no establecer una relación de causa y efecto entre las variables.
+
+# Conclusión
+
+A partir de los datos analizados, se observa que el turismo internacional en Paraguay tuvo una caída importante durante la pandemia y luego mostró una recuperación, alcanzando un máximo en 2025.
+
+El tipo de cambio también presentó un aumento durante gran parte del período. Sin embargo, la correlación encontrada fue baja, por lo que no se puede concluir que ambas variables tengan una relación fuerte.
+
+Este trabajo permitió observar la evolución del turismo en Paraguay y comparar sus cambios con los del tipo de cambio, utilizando información de fuentes oficiales.
+
+# Uso de Unix
+
+También utilicé la Terminal de RStudio para revisar los archivos del proyecto. Primero usé `pwd` para ver dónde estaba trabajando. Después, con `ls`, pude ver las carpetas y los archivos que tenía. Por último, usé `head -n 5` para mirar las primeras líneas de la tabla que había unido y comprobar que los datos estuvieran bien. 
+
+# Fuentes consultadas
+
+- Instituto Nacional de Estadística (INE) y SENATUR. Encuesta de Turismo Receptivo 2023. Se utilizó la tabla histórica de la página 7 para los años 2018–2022.
+  https://www.ine.gov.py/Publicaciones/Biblioteca/documento/230/ETR2023%20-%20INE_DEEA_SENATUR.pdf
+
+- Instituto Nacional de Estadística (INE). Compendio Estadístico 2023. Datos de turismo receptivo correspondientes a 2023.
+  https://www.ine.gov.py/Publicaciones/Biblioteca/documento/289/Compendio%20Estadistico%202023%20220725%20FINAL.pdf
+
+- Dirección Nacional de Migraciones. Datos del flujo migratorio registrado en fronteras y aeropuertos en el 2024.
+  https://migraciones.gov.py/datos-del-flujo-migratorio-registrado-en-fronteras-y-aeropuertos-en-el-2024/
+
+- Secretaría Nacional de Turismo (SENATUR). Turismo en récord histórico: Paraguay registra un crecimiento del 91,24% en la llegada de turistas internacionales en 2025.
+  https://senatur.gov.py/noticias/turismo-en-record-historico-paraguay-registra-un-crecimiento-del-9124-en-la-llegada-de-turistas-internacionales-en-2025/
+
+- Banco Mundial. Official exchange rate (LCU per US$, period average). Indicador PA.NUS.FCRF.
+  https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=PY
+  
