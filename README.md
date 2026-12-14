@@ -30,3 +30,30 @@ El proyecto está dividido en distintas carpetas para mantener los archivos orde
 - `output`: contiene los gráficos generados.
 
 El informe final está disponible en formato R Markdown y HTML.
+
+## Cómo ejecutar el proyecto
+
+Para poder reproducir el trabajo, primero hay que abrir el archivo `proyecto-final.Rproj` en RStudio.
+
+Los paquetes utilizados son:
+
+- pdftools
+- stringr
+- dplyr
+- readr
+- jsonlite
+- ggplot2
+- knitr
+- rmarkdown
+
+Si es la primera vez que se ejecuta el proyecto, hay que instalar estos paquetes con:
+
+```r
+install.packages(c(
+  "pdftools", "stringr", "dplyr", "readr",
+  "jsonlite", "ggplot2", "knitr", "rmarkdown"
+))
+
+source("scripts/descarga_datos.R")
+source("scripts/analisis.R")
+
