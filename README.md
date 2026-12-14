@@ -53,7 +53,26 @@ install.packages(c(
   "pdftools", "stringr", "dplyr", "readr",
   "jsonlite", "ggplot2", "knitr", "rmarkdown"
 ))
+```
 
 source("scripts/descarga_datos.R")
 source("scripts/analisis.R")
 
+## Archivos y resultados
+
+Además de los datos originales y procesados, el proyecto contiene:
+
+- Una tabla con los cambios porcentuales de turistas y tipo de cambio entre años.
+- Tres gráficos que muestran la evolución del turismo, el tipo de cambio y la relación entre ambas variables.
+- Un informe final con los resultados, las explicaciones y las conclusiones.
+
+## Scripts utilizados
+
+- `descarga_datos.R`: descarga y organiza las dos fuentes de información.
+- `analisis.R`: crea los gráficos y calcula la correlación.
+- `validar.datos.R`: comprueba que la tabla final no tenga errores.
+- `variacion_anual.R`: calcula los cambios porcentuales de cada año.
+
+## Resultado final
+
+El proyecto permitió analizar la evolución del turismo internacional en Paraguay entre 2018 y 2025 y compararla con el tipo de cambio del guaraní frente al dólar.
