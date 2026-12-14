@@ -10,3 +10,23 @@ El objetivo de este trabajo es analizar cómo fue cambiando la cantidad de turis
 
 ## Fuentes de datos
 
+Para este trabajo utilicé información de varias fuentes oficiales:
+
+- **INE y SENATUR:** informe de Turismo Receptivo 2023, del cual extraje los datos históricos de turistas entre 2015 y 2022.
+- **INE:** Compendio Estadístico 2023, utilizado para completar el dato de turistas de ese año.
+- **Dirección Nacional de Migraciones:** información de turismo correspondiente a 2024.
+- **SENATUR:** publicación con los datos de turismo correspondientes a 2025.
+- **Banco Mundial:** utilicé su API para obtener el tipo de cambio anual del guaraní frente al dólar.
+
+Los datos se organizaron en archivos CSV para poder trabajar con ellos y unir ambas fuentes utilizando el año.
+
+## Organización del proyecto
+
+El proyecto está dividido en distintas carpetas para mantener los archivos ordenados:
+
+- `data/raw`: contiene los archivos originales descargados.
+- `data/processed`: contiene las tablas que preparé y utilicé en el análisis.
+- `scripts`: contiene los códigos de R para descargar, preparar y analizar los datos.
+- `output`: contiene los gráficos generados.
+
+El informe final está disponible en formato R Markdown y HTML.
